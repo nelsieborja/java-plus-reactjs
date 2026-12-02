@@ -8,6 +8,7 @@ on:
       node-version: { default: "" }
       skip-sarif: { default: "false" }
       skip-sbom: { default: "false" }
+      skip-cbom: { default: "false" }
       external-paths: { default: "" }
       scan-timeout: { default: "600" }
       languages: { default: "" }
@@ -23,13 +24,14 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with: { node-version: "${{ inputs.node-version }}" }
       - run: echo "NODE_BEFORE=$(node --version 2>/dev/null || echo none)" >> "$GITHUB_ENV"
-      - uses: digicert/digicert-code-monitoring-action@feature/node-js-conversion
+      - uses: digicert/digicert-code-monitoring-action@feature/node-js-cbom-integration
         with:
           host: ${{ inputs.host }}
           api-key: ${{ secrets.STAGEAZ_API_KEY }}
           commit-sha: ${{ inputs.commit-sha }}
           skip-sarif: ${{ inputs.skip-sarif }}
           skip-sbom: ${{ inputs.skip-sbom }}
+          skip-cbom: ${{ inputs.skip-cbom }}
           external-paths: ${{ inputs.external-paths }}
           scan-timeout: ${{ inputs.scan-timeout }}
           languages: ${{ inputs.languages }}
